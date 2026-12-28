@@ -15,7 +15,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0d0f'/%3E%3Ccircle cx='32' cy='32' r='15' fill='none' stroke='%23d9a441' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%23d9a441'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@600;700;800;900&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
 <style>
 /* ============ المتغيرات والأساسيات ============ */
 :root{
@@ -64,7 +64,7 @@ body::after{ /* حبيبات خفيفة */
 }
 img{max-width:100%; display:block}
 a{color:inherit; text-decoration:none}
-h1,h2,h3{margin:0; line-height:1.25; font-weight:800; letter-spacing:-.2px}
+h1,h2,h3{margin:0; line-height:1.28; font-weight:800; letter-spacing:normal; font-family:"Cairo","Tajawal",system-ui,sans-serif}
 p{margin:0}
 ul{margin:0; padding:0; list-style:none}
 :focus-visible{outline:2px solid var(--gold-soft); outline-offset:3px; border-radius:6px}
@@ -92,7 +92,7 @@ ul{margin:0; padding:0; list-style:none}
   background:linear-gradient(160deg,rgba(217,164,65,.14),rgba(217,164,65,.02));
 }
 .brand-mark svg{width:19px; height:19px; stroke:var(--gold); fill:none; stroke-width:1.6}
-.brand-name{font-weight:800; font-size:1.02rem; letter-spacing:.1px; white-space:nowrap}
+.brand-name{font-family:"Cairo","Tajawal",sans-serif; font-weight:800; font-size:1.02rem; letter-spacing:normal; white-space:nowrap}
 .brand-name span{color:var(--gold)}
 .nav{display:none}
 .header-cta{
@@ -123,13 +123,13 @@ ul{margin:0; padding:0; list-style:none}
 }
 .eyebrow{
   display:inline-flex; align-items:center; gap:8px;
-  font-size:.78rem; font-weight:700; letter-spacing:.14em;
+  font-size:.8rem; font-weight:700; letter-spacing:normal;
   color:var(--gold); text-transform:uppercase;
 }
 .eyebrow::before{content:""; width:26px; height:1px; background:linear-gradient(90deg,transparent,var(--gold))}
 .hero h1{
   font-size:clamp(2.5rem,12.5vw,4.6rem);
-  line-height:1.06; margin-block:14px 12px;
+  line-height:1.14; margin-block:14px 12px;
   background:linear-gradient(180deg,#fff8ec 0%,#f0c674 58%,#c98f31 100%);
   -webkit-background-clip:text; background-clip:text; color:transparent;
   text-shadow:0 22px 50px rgba(0,0,0,.35);
@@ -173,7 +173,7 @@ ul{margin:0; padding:0; list-style:none}
 .strip ul{
   display:flex; gap:clamp(14px,4vw,34px); overflow-x:auto;
   padding-block:13px; scrollbar-width:none; font-size:.82rem; font-weight:700;
-  color:#cfc8bd; letter-spacing:.02em; white-space:nowrap;
+  color:#cfc8bd; letter-spacing:normal; white-space:nowrap;
   justify-content:center; flex-wrap:wrap;
 }
 .strip ul::-webkit-scrollbar{display:none}
@@ -271,7 +271,7 @@ section{padding-block:clamp(52px,11vw,96px); scroll-margin-top:72px}
 }
 .shot figcaption{
   position:absolute; inset-inline:12px; bottom:10px; z-index:1;
-  font-size:.78rem; font-weight:700; color:#f2ece2; letter-spacing:.01em;
+  font-size:.8rem; font-weight:700; color:#f2ece2; letter-spacing:normal;
   display:flex; align-items:center; gap:6px;
 }
 .shot figcaption::before{content:""; width:14px; height:1px; background:var(--gold); flex:none}
@@ -311,6 +311,13 @@ section{padding-block:clamp(52px,11vw,96px); scroll-margin-top:72px}
 .contact-cta{margin-top:14px; display:flex; flex-direction:column; gap:8px; align-items:stretch}
 .contact-cta .btn{width:100%}
 .pending-note{font-size:.78rem; color:var(--muted); text-align:center}
+.map-wrap{
+  margin-top:12px; border-radius:14px; overflow:hidden;
+  border:1px solid var(--line-soft); background:#0e1215;
+  aspect-ratio:16/11;
+}
+.map-wrap iframe{filter:saturate(.92) contrast(1.03)}
+.map-wrap[hidden]{display:none}
 
 /* الفوتر */
 .site-footer{border-top:1px solid var(--line-soft); padding-block:26px; background:rgba(0,0,0,.25)}
@@ -686,6 +693,15 @@ section{padding-block:clamp(52px,11vw,96px); scroll-margin-top:72px}
               <span>الاتجاهات</span>
             </a>
           </div>
+          <div class="map-wrap" data-map>
+            <iframe
+              data-map-frame
+              title="موقع ورشة الروماني على الخريطة"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              width="600" height="380"
+              style="border:0; display:block; width:100%; height:100%"></iframe>
+          </div>
         </div>
       </div>
     </div>
@@ -709,8 +725,9 @@ section{padding-block:clamp(52px,11vw,96px); scroll-margin-top:72px}
 const CONTACT = {
   whatsapp: "201225918817",     // ← رقم الواتساب هنا
   whatsappText: "السلام عليكم، عايز أستفسر عن شغل في الورشة",
-  address: "",                  // ← عنوان الورشة هنا
-  mapsUrl: ""                   // ← لينك الخريطة (جوجل مابس) هنا
+  address: "الشرقية، العاشر من رمضان، مجمع الزهراء، وحدة ١١٢",   // ← عنوان الورشة (نص كيرلس)
+  mapsUrl: "https://maps.app.goo.gl/k7Ebr1zC59UsuXHHA",  // ← لينك المكان على جوجل مابس
+  mapEmbed: "https://maps.google.com/maps?q=30.3070777,31.707976&z=16&hl=ar&output=embed"
 };
 
 (function () {
@@ -751,6 +768,21 @@ const CONTACT = {
   if (CONTACT.address) {
     if (addrEl) { addrEl.textContent = CONTACT.address; addrEl.classList.remove("is-empty"); }
     if (addrNote) addrNote.textContent = CONTACT.address;
+  }
+
+  const mapWrap = document.querySelector("[data-map]");
+  const mapFrame = document.querySelector("[data-map-frame]");
+  if (mapWrap && mapFrame && CONTACT.mapEmbed) {
+    const loadMap = function () {
+      if (mapFrame.src) return;
+      mapFrame.src = CONTACT.mapEmbed;
+    };
+    if ("IntersectionObserver" in window) {
+      const mio = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { if (e.isIntersecting) { loadMap(); mio.disconnect(); } });
+      }, { rootMargin: "300px 0px" });
+      mio.observe(mapWrap);
+    } else { loadMap(); }
   }
 
   const dirEl = document.querySelector("[data-dir]");
